@@ -1,10 +1,16 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import AdminRoute from './components/AdminRoute.jsx';
 import Layout from './components/Layout.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Dashboard from './pages/Dashboard.jsx';
-import Items from './pages/Items.jsx';
+import Courses from './pages/Courses.jsx';
+import CourseDetail from './pages/CourseDetail.jsx';
+import LessonDetail from './pages/LessonDetail.jsx';
+import Review from './pages/Review.jsx';
+import Tags from './pages/Tags.jsx';
+import Admin from './pages/Admin.jsx';
 
 export default function App() {
   return (
@@ -14,7 +20,14 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/items" element={<Items />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/courses/:courseId" element={<CourseDetail />} />
+          <Route path="/lessons/:lessonId" element={<LessonDetail />} />
+          <Route path="/review" element={<Review />} />
+          <Route path="/tags" element={<Tags />} />
+          <Route element={<AdminRoute />}>
+            <Route path="/admin" element={<Admin />} />
+          </Route>
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
