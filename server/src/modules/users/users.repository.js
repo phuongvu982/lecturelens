@@ -1,6 +1,6 @@
 import { query, execute } from '../../config/db.js';
 
-const COLUMNS = 'id, email, password_hash, name, created_at';
+const COLUMNS = 'id, email, password_hash, name, role, is_active, ai_daily_limit, created_at, updated_at';
 
 export const usersRepository = {
   async findByEmail(email) {
@@ -15,11 +15,10 @@ export const usersRepository = {
 
   /** @returns {Promise<number>} insertId */
   async create({ email, passwordHash, name }) {
-    const result = await execute('INSERT INTO users (email, password_hash, name) VALUES (?, ?, ?)', [
-      email,
-      passwordHash,
-      name,
-    ]);
+    const result = await execute(
+      "INSERT INTO users (email, password_hash, name, role, is_active, ai_daily_limit) VALUES (?, ?, ?, 'user', 1, 5)",
+      [email, passwordHash, name],
+    );
     return result.insertId;
   },
 };
