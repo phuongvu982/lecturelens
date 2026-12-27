@@ -7,8 +7,11 @@ import { pingDb } from './config/db.js';
 import { notFound } from './middlewares/notFound.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 import authRoutes from './modules/auth/auth.routes.js';
-import itemsRoutes from './modules/items/items.routes.js';
 import adminRoutes from './modules/admin/admin.routes.js';
+import coursesRoutes from './modules/courses/courses.routes.js';
+import { courseLessonsRouter, lessonsRouter } from './modules/lessons/lessons.routes.js';
+import tagsRoutes from './modules/tags/tags.routes.js';
+import itemsRoutes from './modules/items/items.routes.js';
 
 export function createApp() {
   const app = express();
@@ -25,6 +28,10 @@ export function createApp() {
 
   app.use('/api/auth', authRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/courses/:courseId/lessons', courseLessonsRouter);
+  app.use('/api/courses', coursesRoutes);
+  app.use('/api/lessons', lessonsRouter);
+  app.use('/api/tags', tagsRoutes);
   app.use('/api/items', itemsRoutes);
 
   app.use(notFound);
