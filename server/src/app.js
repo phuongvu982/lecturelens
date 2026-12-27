@@ -13,7 +13,6 @@ import { courseLessonsRouter, lessonsRouter } from './modules/lessons/lessons.ro
 import notesRoutes from './modules/notes/notes.routes.js';
 import tagsRoutes from './modules/tags/tags.routes.js';
 import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
-import itemsRoutes from './modules/items/items.routes.js';
 
 export function createApp() {
   const app = express();
@@ -36,7 +35,6 @@ export function createApp() {
   app.use('/api/notes', notesRoutes);
   app.use('/api/tags', tagsRoutes);
   app.use('/api/dashboard', dashboardRoutes);
-  app.use('/api/items', itemsRoutes);
 
   app.use(notFound);
   app.use(errorHandler);
