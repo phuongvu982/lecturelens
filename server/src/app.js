@@ -10,7 +10,9 @@ import authRoutes from './modules/auth/auth.routes.js';
 import adminRoutes from './modules/admin/admin.routes.js';
 import coursesRoutes from './modules/courses/courses.routes.js';
 import { courseLessonsRouter, lessonsRouter } from './modules/lessons/lessons.routes.js';
+import notesRoutes from './modules/notes/notes.routes.js';
 import tagsRoutes from './modules/tags/tags.routes.js';
+import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
 import itemsRoutes from './modules/items/items.routes.js';
 
 export function createApp() {
@@ -31,7 +33,9 @@ export function createApp() {
   app.use('/api/courses/:courseId/lessons', courseLessonsRouter);
   app.use('/api/courses', coursesRoutes);
   app.use('/api/lessons', lessonsRouter);
+  app.use('/api/notes', notesRoutes);
   app.use('/api/tags', tagsRoutes);
+  app.use('/api/dashboard', dashboardRoutes);
   app.use('/api/items', itemsRoutes);
 
   app.use(notFound);
