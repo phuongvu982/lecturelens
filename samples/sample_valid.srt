@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:01:20,000
+Chào cả lớp, hôm nay chúng ta học về kiến trúc phân tầng trong Express: Routes, Controller, Service và Repository.
+
+2
+00:01:20,000 --> 00:03:00,000
+Controller chỉ nhận request và trả response, không viết câu lệnh SQL trực tiếp. Mọi truy vấn MySQL đặt trong Repository và luôn dùng tham số dấu hỏi chấm để chống SQL Injection.
+
+3
+00:03:00,000 --> 00:04:45,000
+Bây giờ thầy demo cách viết middleware requireRole. Bước 1 tạo file middlewares/requireRole.js, bước 2 đọc req.user.role đã gắn từ requireActiveUser, bước 3 nếu không nằm trong danh sách cho phép thì gọi next với AppError mã 403.
+
+4
+00:04:45,000 --> 00:06:15,000
+Một thuật ngữ rất hay hỏi vấn đáp là Idempotent: chạy lại nhiều lần cùng một thao tác hoặc script seed nhưng kết quả trạng thái hệ thống vẫn nhất quán, không sinh dữ liệu trùng lặp.
+
+5
+00:06:15,000 --> 00:08:00,000
+Phần quan trọng tiếp theo là Database Transaction. Khi một nghiệp vụ ghi nhiều bảng như tạo buổi học kèm transcript hay đổi trạng thái kèm log, phải gói trong BEGIN, COMMIT và ROLLBACK nếu có lỗi giữa chừng.
+
+6
+00:08:00,000 --> 00:09:30,000
+Lời dặn cuối buổi: các em nhớ nộp báo cáo Phase 1 kèm ERD và file docs/api.md trước 23h59 ngày 28/12/2026 trên LMS. Nhớ xóa module items mẫu trước khi nộp bài nhé.

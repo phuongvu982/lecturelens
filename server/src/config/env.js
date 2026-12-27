@@ -21,6 +21,13 @@ function int(name, fallback) {
   return n;
 }
 
+const aiProvider = (process.env.AI_PROVIDER || 'gemini').trim().toLowerCase();
+if (!['gemini', 'openai'].includes(aiProvider)) {
+  throw new Error('Biến AI_PROVIDER phải là "gemini" hoặc "openai"');
+}
+
+const defaultAiModel = aiProvider === 'openai' ? 'gpt-4o-mini' : 'gemini-2.5-flash';
+
 export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   port: int('PORT', 4000),
@@ -33,5 +40,11 @@ export const env = {
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD ?? '',
     database: required('DB_NAME'),
+  },
+  ai: {
+    provider: aiProvider,
+    apiKey: (process.env.AI_API_KEY || '').trim(),
+    model: (process.env.AI_MODEL || defaultAiModel).trim(),
+    timeoutMs: int('AI_TIMEOUT_MS', 45000),
   },
 };
