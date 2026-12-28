@@ -100,6 +100,8 @@ export default function LessonDetail() {
                 job.discarded_count > 0 ? ` (tự loại ${job.discarded_count} ý không trỏ được nguồn thật)` : ''
               }.`,
             );
+          } else if (job.status === 'failed') {
+            setNotice('');
           }
           await Promise.all([loadLessonAndTags(), loadNotes()]);
         }
