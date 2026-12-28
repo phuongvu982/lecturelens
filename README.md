@@ -24,15 +24,14 @@ Dự án được xây dựng trực tiếp trên bộ khung `base_react_express
    - Bấm **Tạo bản nháp bằng AI** (hoặc mở buổi học seed có sẵn) → xem bản đồ độ phủ → bấm đoạn còn trống để thêm 1 ghi chú tay → bấm **Duyệt nhanh tất cả** → đổi mức hiểu sang **Mơ hồ** rồi **Đã hiểu** và mở **Lịch sử ôn** → vào trang **Ôn tập** lọc **Mơ hồ** → quay lại buổi học bấm **Xuất Markdown**.
 2. **Luồng quản trị (Vai trò `admin` – `admin@lecturelens.local`):**
    - Đăng nhập Admin → mở trang **Quản trị** → xem thống kê tổng hợp → chỉnh hạn mức AI/ngày của `demo@lecturelens.local` → khóa rồi mở khóa tài khoản `student2@lecturelens.local`.
-3. **4 tình huống lỗi demo (kiểm chứng trực tiếp):**
+3. **3 tình huống lỗi demo (kiểm chứng trực tiếp):**
    - **Lỗi 1 – File transcript sai định dạng:** Tải tệp `samples/sample_invalid.txt` → server trả `400 INVALID_TRANSCRIPT`, UI báo lỗi rõ, CSDL không lưu buổi học rác.
    - **Lỗi 2 – Bấm "Tạo bản nháp AI" 2 lần liên tiếp:** UI khóa nút ngay lập tức; nếu gửi 2 request song song qua API → request thứ 2 trả `409 AI_JOB_IN_PROGRESS`, không sinh trùng job hay ghi chú.
-   - **Lỗi 3 – AI lỗi giữa chừng:** Để trống hoặc nhập sai `AI_API_KEY` → job AI ghi trạng thái `failed` kèm thông báo rõ, toàn bộ ghi chú cũ trong CSDL giữ nguyên vẹn, người dùng có thể thử lại hoặc thêm ghi chú thủ công.
-   - **Lỗi 4 – Truy cập chéo tài khoản & sai quyền (test trực tiếp bằng `curl`/Postman):**
+   - **Lỗi 3 – Sai quyền & Admin không đọc ghi chú cá nhân (test trực tiếp bằng trình duyệt / `curl`):**
      - Không gửi token gọi `/api/courses` → `401 UNAUTHORIZED`.
      - Token `demo@lecturelens.local` (`user`) gọi `GET /api/admin/stats` → `403 FORBIDDEN`.
-     - Token `demo@lecturelens.local` gọi `GET /api/courses/<courseId_của_student2>` hoặc `GET /api/notes/<noteId_của_student2>` → `403 FORBIDDEN`.
-     - Token `admin@lecturelens.local` gọi `GET /api/notes/<noteId_của_demo>` → `403 FORBIDDEN` (Admin không đọc ghi chú cá nhân của học viên).
+     - Token `demo@lecturelens.local` truy cập `GET /api/courses/<courseId_của_student2>` hoặc `GET /api/notes/<noteId_của_student2>` → `403 FORBIDDEN`.
+     - Token `admin@lecturelens.local` truy cập `GET /api/courses/<courseId_của_demo>` hoặc `GET /api/notes/<noteId_của_demo>` → `403 FORBIDDEN` (**Admin không đọc ghi chú cá nhân của học viên**).
 
 ---
 

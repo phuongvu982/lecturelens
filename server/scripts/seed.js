@@ -107,7 +107,7 @@ async function seedDemoData(pool, demoUserId) {
     {
       category: 'reminder_deadline',
       content: 'Hoàn thành ERD chuẩn 3NF và nộp báo cáo Phase 1 đúng hạn.',
-      explanation: 'Kiểm tra kỹ 4 tình huống lỗi demo và đảm bảo xóa module items mẫu trước khi nộp.',
+      explanation: 'Kiểm tra kỹ 3 tình huống lỗi demo và đảm bảo xóa module items mẫu trước khi nộp.',
       dueDate: '2026-12-28',
       isDone: 0,
       reviewStatus: 'approved',
