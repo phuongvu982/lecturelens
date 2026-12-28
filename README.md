@@ -24,14 +24,12 @@ Dự án được xây dựng trực tiếp trên bộ khung `base_react_express
    - Bấm **Tạo bản nháp bằng AI** (hoặc mở buổi học seed có sẵn) → xem bản đồ độ phủ → bấm đoạn còn trống để thêm 1 ghi chú tay → bấm **Duyệt nhanh tất cả** → đổi mức hiểu sang **Mơ hồ** rồi **Đã hiểu** và mở **Lịch sử ôn** → vào trang **Ôn tập** lọc **Mơ hồ** → quay lại buổi học bấm **Xuất Markdown**.
 2. **Luồng quản trị (Vai trò `admin` – `admin@lecturelens.local`):**
    - Đăng nhập Admin → mở trang **Quản trị** → xem thống kê tổng hợp → chỉnh hạn mức AI/ngày của `demo@lecturelens.local` → khóa rồi mở khóa tài khoản `student2@lecturelens.local`.
-3. **3 tình huống lỗi demo (kiểm chứng trực tiếp):**
-   - **Lỗi 1 – File transcript sai định dạng:** Tải tệp `samples/sample_invalid.txt` → server trả `400 INVALID_TRANSCRIPT`, UI báo lỗi rõ, CSDL không lưu buổi học rác.
-   - **Lỗi 2 – Bấm "Tạo bản nháp AI" 2 lần liên tiếp:** UI khóa nút ngay lập tức; nếu gửi 2 request song song qua API → request thứ 2 trả `409 AI_JOB_IN_PROGRESS`, không sinh trùng job hay ghi chú.
-   - **Lỗi 3 – Sai quyền & Admin không đọc ghi chú cá nhân (test trực tiếp bằng trình duyệt / `curl`):**
-     - Không gửi token gọi `/api/courses` → `401 UNAUTHORIZED`.
-     - Token `demo@lecturelens.local` (`user`) gọi `GET /api/admin/stats` → `403 FORBIDDEN`.
-     - Token `demo@lecturelens.local` truy cập `GET /api/courses/<courseId_của_student2>` hoặc `GET /api/notes/<noteId_của_student2>` → `403 FORBIDDEN`.
-     - Token `admin@lecturelens.local` truy cập `GET /api/courses/<courseId_của_demo>` hoặc `GET /api/notes/<noteId_của_demo>` → `403 FORBIDDEN` (**Admin không đọc ghi chú cá nhân của học viên**).
+3. **3 tình huống lỗi demo (kiểm chứng trực tiếp trên trình duyệt):**
+   - **Lỗi 1 – File transcript sai định dạng:** Tải tệp `samples/sample_invalid.txt` → server trả `400 INVALID_TRANSCRIPT`, UI báo lỗi rõ, F5 lại không có buổi học rác nào trong CSDL.
+   - **Lỗi 2 – AI lỗi giữa chừng không làm mất dữ liệu:** Mở buổi học đã có ghi chú (vd `/lessons/1`) khi chưa gắn hoặc nhập sai `AI_API_KEY` → bấm **Tạo bản nháp bằng AI** → job AI ghi `failed` kèm cảnh báo rõ, F5 lại toàn bộ ghi chú cũ còn nguyên vẹn, vẫn thêm ghi chú thủ công bình thường.
+   - **Lỗi 3 – Sai quyền & Admin không đọc ghi chú cá nhân (`403 FORBIDDEN`):**
+     - Đăng nhập **Admin** (`admin@lecturelens.local`) rồi mở trực tiếp `/lessons/1` (buổi học của Học viên A) → bị chặn `403 FORBIDDEN` (**Admin không đọc được ghi chú cá nhân của học viên**).
+     - Đăng nhập **Học viên A** (`demo@lecturelens.local`) rồi mở `/lessons/3` (buổi của Học viên B) hoặc `/admin` → bị chặn `403 FORBIDDEN`; gọi API khi chưa đăng nhập trả `401 UNAUTHORIZED`.
 
 ---
 
